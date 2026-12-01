@@ -1,7 +1,8 @@
 {
   "current" : "\/Users\/{{@@ env['USER'] @@}}\/SynologyDrive\/Alfred\/preference\/Alfred.alfredpreferences",
   "syncfolders" : {
-    "5" : "~\/SynologyDrive\/Alfred\/preference"
+    "5" : "~\/SynologyDrive\/Alfred\/preference",
+    "6" : "~\/SynologyDrive\/Alfred\/preference"
   },
   "localhash" : "{{@@ alfred_preferences_localhash @@}}"
 }
