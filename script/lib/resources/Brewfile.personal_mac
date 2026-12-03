@@ -43,6 +43,7 @@ if ENV['HOMEBREW_PROCESS_MAS'] == 'y'
 	mas "iMovie", id: 408981434
 	mas "Notability", id: 360593530
 	mas "Paprika Recipe Manager 3", id: 1303222628
+	mas "Panorama Stitcher Mini", id: 1062350226
 	# mas "ScreenLogic Connect", id: 661530011 # https://github.com/mas-cli/mas/issues/321
 	# mas "TP-Link Tapo", id: 1472718009 # https://github.com/mas-cli/mas/issues/321
 else
