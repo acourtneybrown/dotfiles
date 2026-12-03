@@ -14,3 +14,9 @@ glab() {
 gt() {
     op plugin run -- gt "$@"
 }
+twine() {
+    op plugin run -- twine "$@"
+}
+poetry() {
+    op plugin run -- poetry "$@"
+}

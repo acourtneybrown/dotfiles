@@ -108,6 +108,10 @@ dotfiles:
       - themes/powerlevel10k/*.zwc
     cmpignore:
       - themes/powerlevel10k/*.zwc
+  d_pypoetry:
+    src: Library/Application Support/pypoetry
+    dst: ~/Library/Application Support/pypoetry
+    link: link_children
   d_Library_Scripts:
     src: Library/Scripts
     dst: ~/Library/Scripts
@@ -351,6 +355,7 @@ profiles:
       kobo_colour_libra_serial: op read "op://Adam/Kobo/Kobo Colour Libra serial"
     dotfiles:
       - d_config_pip
+      - d_pypoetry
       - f_dedrm.json
       - f_obok_dedrm_prefs.json
     variables:
