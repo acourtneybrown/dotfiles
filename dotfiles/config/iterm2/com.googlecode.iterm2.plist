@@ -54,6 +54,8 @@
 	<integer>4</integer>
 	<key>Log Smart Selection Debug Info</key>
 	<integer>0</integer>
+	<key>NeverBlockSystemShutdown</key>
+	<true/>
 	<key>New Bookmarks</key>
 	<array>
 		<dict>
@@ -4403,7 +4405,7 @@
 			<key>Session Close Undo Timeout</key>
 			<integer>10</integer>
 			<key>Shortcut</key>
-			<string></string>
+			<string>P</string>
 			<key>Silence Bell</key>
 			<false/>
 			<key>Smart Cursor Color</key>
