@@ -30,6 +30,10 @@ requested AI CLI inside a Docker sandbox pointed at the local server.
   - see the
     [`lms server start` documentation](https://lmstudio.ai/docs/cli/serve/server-start)
 - Docker `sbx` installed
+- [`xq`](https://github.com/sibprogrammer/xq) installed, used to extract the
+  content root and module source directories from the JetBrains `.idea` workspace
+  files (installed via `brew install xq` on macOS; already declared in the default
+  Brewfile)
 
 ## Functions
 
@@ -78,6 +82,20 @@ When a wrapper such as `sbxopencode` is invoked:
 If the resolved model isn't among the models discovered on the LM Studio
 server, the wrapper prints a warning and falls back to the first discovered
 model.
+
+## How the sandbox mounts are chosen
+
+When a wrapper such as `sbxopencode` is invoked, the plugin walks up the directory
+tree from the current working directory until it finds a `.idea` directory, then uses
+`xq` to extract the content root and module source directories from the IntelliJ
+workspace XML files (the top-level `*.xml` / `*.iml` files, plus anything under
+`modules/`).
+
+The resolved directories are passed to the underlying `sbx run` invocation as
+writable workspace mounts, so the directories mapped into the coding agent sandbox
+match those known to the JetBrains IDE. If no `.idea` directory is found, or none of
+the extracted directories still exist on disk, the sandbox falls back to mounting
+the current working directory.
 
 ## Environment
 
