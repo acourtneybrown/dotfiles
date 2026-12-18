@@ -16,6 +16,7 @@ paths=(
 
 {%@@ if synology_dsm @@%}
   paths+=({{@@ homebrew_prefix @@}}/opt/binutils/bin)
+  paths+=("/var/packages/synocli-net/target/bin")
 {%@@ endif @@%}
 
 # ZSH "properly" handles the array (vs. bash)

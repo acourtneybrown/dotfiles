@@ -123,12 +123,12 @@ plugins=(
 
 plugins=(
   evalcache
+  path
 
   {%@@ if mac @@%}
   homebrew
   iterm2
   iterm2-custom
-#  opencode
   sbx
   {%@@ endif @@%}
 
@@ -145,11 +145,7 @@ plugins=(
   syno-ulimit
   {%@@ endif @@%}
 
-  path
-
   $plugins
-
-  # modern-unix
 )
 
 {%@@ if mac @@%}
