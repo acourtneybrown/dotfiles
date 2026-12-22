@@ -1,7 +1,13 @@
+#!/usr/bin/env zsh
 PAT_REF=${1:-"op://jrew5nqtk5aqdgupcoxqjuevwu/GitLab/Tokens/Gitea token"}
 
 PAT=$(op read "$PAT_REF")
 
-find . -name config | xargs grep -l gitlab | while read -r CONFIG_FILE; do
+if [[ -z "$PAT" ]]; then
+	echo "update-gitlab-pat: unable to read a PAT from '$PAT_REF' or the value was empty." >&2
+	exit 1
+fi
+
+find . -name config | xargs --no-run-if-empty grep -l gitlab | while read -r CONFIG_FILE; do
 	sudo sed -i.bak "s/glpat-[^@]*/${PAT}/g" "$CONFIG_FILE"
 done

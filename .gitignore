@@ -1,2 +1,3 @@
+dotfiles/config/glab-cli/config.lock
 dotfiles/config/op/plugins/local/
 script/lib/resources/*.lock.json

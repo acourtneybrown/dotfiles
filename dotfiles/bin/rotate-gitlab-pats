@@ -18,10 +18,19 @@ function rotate() {
 		# echo $name
 		# echo $op_ref
 		new_token="$(op plugin run -- glab token rotate --user @me "$name" --duration 365d)"
+		local status=$?
+
+		if [[ $status -ne 0 || -z "$new_token" ]]; then
+			print "rotate-gitlab-pats: GitLab token rotation failed for ${name}; not updating 1Password entry" >&2
+			return 1
+		fi
 
 		# echo ${#parts[@]} $parts
 		# echo $vault $item \"$field\"
-		op item edit --vault "$vault" "$item" "$field=$new_token"
+		if ! op item edit --vault "$vault" "$item" "$field=$new_token"; then
+			print "rotate-gitlab-pats: failed to update 1Password item ${item} field ${field} with the new token" >&2
+			return 1
+		fi
 	done
 }
 
