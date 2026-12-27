@@ -1,6 +1,7 @@
 tap "acourtneybrown/cask", trusted: true
 tap "acourtneybrown/fonts", trusted: true
 tap "omlahore/tap", trusted: true
+tap "open-tap/casks", trusted: true
 tap "twilio/brew", trusted: true
 
 brew "ffmpeg"
@@ -16,9 +17,9 @@ cask "acourtneybrown/fonts/font-gerry"
 cask "acourtneybrown/fonts/font-kernit"
 cask "acourtneybrown/fonts/font-meslolgs-nf"
 cask "avidemux"
-cask "balenaetcher"
 cask "calibre"
 cask "crossover"
+cask "etcher"
 cask "gnucash"
 cask "handbrake-app"
 cask "heroic"
@@ -26,6 +27,7 @@ cask "kid3"
 cask "musicbrainz-picard"
 cask "netdownloadhelpercoapp"
 cask "nvidia-geforce-now"
+cask "open-tap/casks/xld"
 cask "plex"
 cask "plexamp"
 cask "raspberry-pi-imager"
