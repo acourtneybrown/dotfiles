@@ -58,7 +58,6 @@ cask "obsidian"
 cask "opera"
 cask "slack"
 cask "sublime-text"
-cask "thaw"
 cask "zoom"
 
 if ENV['HOMEBREW_PROCESS_MAS'] == 'y'

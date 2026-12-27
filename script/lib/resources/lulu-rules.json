@@ -18387,31 +18387,6 @@
       "uuid": "6FCD79CF-023F-43F3-86E1-1356FAF6C6F4"
     }
   ],
-  "com.stonerl.Thaw:Developer ID Application: Toni Foerster (456BPWQ6U5)": [
-    {
-      "action": 1,
-      "creation": "2026-09-12T15:40:41-0700",
-      "csInfo": {
-        "signatureAuthorities": [
-          "Developer ID Application: Toni Foerster (456BPWQ6U5)",
-          "Developer ID Certification Authority",
-          "Apple Root CA"
-        ],
-        "signatureIdentifier": "com.stonerl.Thaw",
-        "signatureSigner": 3,
-        "signatureStatus": 0
-      },
-      "endpointAddr": "*",
-      "endpointPort": "*",
-      "isEndpointAddrRegex": 0,
-      "key": "com.stonerl.Thaw:Developer ID Application: Toni Foerster (456BPWQ6U5)",
-      "name": "Thaw",
-      "path": "/Applications/Thaw.app",
-      "scope": 0,
-      "type": 3,
-      "uuid": "E1A6D396-EDB4-43AE-99FB-883A9E3942F3"
-    }
-  ],
   "com.sublimetext.4:Developer ID Application: Sublime HQ Pty Ltd (Z6D26JE4Y4)": [
     {
       "action": 1,
