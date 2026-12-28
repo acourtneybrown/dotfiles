@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+
+# Check that each section of a Homebrew Brewfile is alphabetized.
+
+set -euo pipefail
+export LC_ALL=C
+
+if [[ ${#} -lt 1 ]]; then
+  echo "usage: check-brewfile <Brewfile>..." >&2
+  exit 2
+fi
+
+failed=0
+
+for brewfile in "$@"; do
+  if [[ ! -f "${brewfile}" ]]; then
+    echo "check-brewfile: Brewfile not found: ${brewfile}" >&2
+    failed=1
+    continue
+  fi
+
+  section=""
+  names=()
+
+  flush_current() {
+    if [[ ${#names[@]} -gt 0 ]]; then
+      if ! printf '%s\n' "${names[@]}" | sort -C -f; then
+        echo "check-brewfile: ${brewfile}: section '${section}' is not alphabetized" >&2
+        printf 'check-brewfile: offending entries in section %s:\n' "${section}" >&2
+        printf 'check-brewfile: %s\n' "${names[@]}" >&2
+        return 1
+      fi
+    fi
+    return 0
+  }
+
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    stripped="${line#"${line%%[![:space:]]*}"}"
+    if [[ -z "${stripped}" || "${stripped}" == \#* ]]; then
+      continue
+    fi
+    if [[ "${stripped}" == "else" || "${stripped}" == "end" ]]; then
+      if ! flush_current; then
+        failed=1
+      fi
+      section=""
+      names=()
+      continue
+    fi
+    if [[ "${stripped}" == "if "* ]]; then
+      if ! flush_current; then
+        failed=1
+      fi
+      section="mas"
+      names=()
+      continue
+    fi
+    keyword="${stripped%% *}"
+    if [[ "${keyword}" != "${section}" ]]; then
+      if ! flush_current; then
+        failed=1
+      fi
+      section="${keyword}"
+      names=()
+    fi
+    name="${stripped#*\"}"
+    name="${name%%\"*}"
+    names+=("${name}")
+  done < "${brewfile}"
+
+  if ! flush_current; then
+    failed=1
+  fi
+done
+
+if [[ ${failed} -ne 0 ]]; then
+  exit 1
+fi

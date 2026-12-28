@@ -19,3 +19,13 @@ repos:
         dotfiles/scripts/docker-credential-1password/|
         dotfiles/zshrc
       )
+- repo: local
+  hooks:
+  - id: brewfile-sort
+    name: Brewfile sections alphabetized
+    description: Checks that each section (tap/brew/cask/mas) of a Brewfile is alphabetized
+    entry: script/check-brewfile
+    language: system
+    files: ^script/lib/resources/Brewfile
+    pass_filenames: true
+

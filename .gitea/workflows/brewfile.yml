@@ -1,0 +1,23 @@
+on:
+  pull_request:
+    branches:
+      - main
+
+name: 'Brewfile Sort'
+
+jobs:
+  brewfile-sort:
+    name: Brewfile Sort
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check Brewfile sections are alphabetized
+        run: |
+          base_sha="${{ github.event.pull_request.base.sha }}"
+          changed_files="$(git diff --name-only "${base_sha}"...HEAD -- 'script/lib/resources/Brewfile*')"
+          if [ -n "${changed_files}" ]; then
+            # shellcheck disable=SC2086
+            ./script/check-brewfile ${changed_files}
+          fi
